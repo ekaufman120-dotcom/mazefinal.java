@@ -67,4 +67,18 @@ public final class Maze {
     }
 
     public char getCell(int row, int col) { return cells[row][col]; }
+
+    //optional added methods
+    public String toString(){
+        String mazeString = "";
+        for(int r = 0; r < cells.length; r++)
+        {
+            for(int c = 0; c < cells[0].length; c++)
+            {
+                mazeString+=cells[r][c];
+            }
+            mazeString+="\n";
+        }
+        return mazeString;
+    }
 }

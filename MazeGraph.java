@@ -27,6 +27,22 @@ public final class MazeGraph {
         // create a Position and ArrayList<Position> of neighbors.
         // DR and DC are provided to help test each direction.
         // Put the result into adjacency using adjacency.put(...).
+
+        //ArrayList<Position> openPositions = new ArrayList<>();
+        //ArrayList<ArrayList<Position>> openNeighbors = new ArrayList<>();
+        for(int r = 0; r < maze.getRows(); r++)
+        {
+            for(int c = 0; c < maze.getCols(); c++)
+            {
+                if(maze.isOpen(r, c))
+                {
+                    Position pos = new Position(r, c);
+                    //openPositions.add(pos);
+                    //openNeighbors.add(new ArrayList<Position>(neighbors(pos)));
+                    adjacency.put(pos, new ArrayList<Position>(neighbors(pos)));
+                }
+            }
+        }
     }
 
     /** PROVIDED. An unmodifiable neighbor list for an open cell. */
