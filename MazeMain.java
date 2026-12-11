@@ -3,7 +3,7 @@ import java.io.IOException;
 /** PROVIDED. Loads a text maze, builds a graph, and displays DFS/BFS results. */
 public final class MazeMain {
     public static void main(String[] args) {
-        String filename = args.length > 0 ? args[0] : "data/maze_branches.txt";
+        String filename = args.length > 0 ? args[0] : "data/maze_obstacles.txt";
         try {
             Maze maze = Maze.load(filename);
             MazeGraph graph = new MazeGraph(maze);

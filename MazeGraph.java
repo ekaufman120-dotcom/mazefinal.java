@@ -10,8 +10,8 @@ public final class MazeGraph {
     private final Map<Position, List<Position>> adjacency = new HashMap<>();
 
     // Neighbor order for consistency: RIGHT, DOWN, LEFT, UP.
-    private static final int[] DR = {0, 1, 0, -1};
-    private static final int[] DC = {1, 0, -1, 0};
+    //private static final int[] DR = {0, 1, 0, -1};
+    //private static final int[] DC = {1, 0, -1, 0};
 
     public MazeGraph(Maze maze) {
         this.maze = maze;
@@ -37,9 +37,26 @@ public final class MazeGraph {
                 if(maze.isOpen(r, c))
                 {
                     Position pos = new Position(r, c);
-                    //openPositions.add(pos);
-                    //openNeighbors.add(new ArrayList<Position>(neighbors(pos)));
-                    adjacency.put(pos, new ArrayList<Position>(neighbors(pos)));
+                    ArrayList<Position> neighbors = new ArrayList<>();
+                    try{
+                        //right
+                        if(c!=maze.getCols()-1&&maze.isOpen(r, c+1))
+                            neighbors.add(new Position(r, c+1));
+                        //down
+                        if(r!=maze.getRows()-1&&maze.isOpen(r+1, c))
+                            neighbors.add(new Position(r+1, c));
+                        //left
+                        if(c!=0&&maze.isOpen(r, c-1))
+                            neighbors.add(new Position(r, c-1));
+                        //up
+                        if(r!=0&&maze.isOpen(r-1, c))
+                            neighbors.add(new Position(r-1, c));
+                    }
+                    catch(Exception e)
+                    {
+                        System.out.println("ok i did something wrong in the buildGraph() method");
+                    }
+                    adjacency.put(pos,neighbors);
                 }
             }
         }
