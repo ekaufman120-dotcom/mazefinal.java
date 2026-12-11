@@ -20,7 +20,7 @@ public final class MazeSolver {
         Set<Position> discovered = new HashSet<>();
         Map<Position, Position> parent = new HashMap<>();
         int explored = 0;
-
+        boolean found = false;
         // TODO 2 (5 pts): Push the start; process one position at a time.
         // Track discovered positions to avoid loops; store the parent
         // of each newly discovered neighbor so its path can be rebuilt.
@@ -30,7 +30,7 @@ public final class MazeSolver {
         //
         // Neighbor order is RIGHT, DOWN, LEFT, UP. A stack reverses
         // processing order: iterate the neighbors backwards if you want
-        // RIGHT to be explored before DOWN.
+        // RIGHT to be explored before DOWN. <- why would i want that lol
 
         return new SearchResult(reconstructPath(parent, start, exit), explored);
     }
@@ -42,7 +42,7 @@ public final class MazeSolver {
         Map<Position, Position> parent = new HashMap<>(); // <Child, Parent>
         int explored = 0;
         boolean found = false;
-        // TODO 3 (5 pts): Add the start to the queue and discovered set.
+        // TOD 3 (5 pts): Add the start to the queue and discovered set.
         // Repeatedly remove the next position; then visit its neighbors.
         // Mark neighbors as discovered WHEN ADDED TO THE QUEUE, not when
         // removed, so the first path to each vertex is shortest.
@@ -80,7 +80,7 @@ public final class MazeSolver {
 
     /** Recover start -> exit using the parent links created by a search. */
     private static List<Position> reconstructPath(Map<Position, Position> parent, Position start, Position exit) {
-        // TODO 4 (2 pts): Walk BACKWARD from exit via parent.get(...)
+        // TOD 4 (2 pts): Walk BACKWARD from exit via parent.get(...)
         // until you reach start. Reverse that list to get start -> exit.
         // Return an empty list if no parent chain connects exit to start.
         // Hint: Collections.reverse(path) can reverse an ArrayList.

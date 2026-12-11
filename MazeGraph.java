@@ -19,7 +19,7 @@ public final class MazeGraph {
     }
 
     private void buildGraph() {
-        // TODO 1 (3 pts): Create one graph vertex for EVERY open cell,
+        // TOD 1 (3 pts): Create one graph vertex for EVERY open cell,
         // including S and E. Add edges to open orthogonal neighbors
         // (RIGHT, DOWN, LEFT, UP). Do not include walls or diagonals.
         //
