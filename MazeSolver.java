@@ -32,6 +32,38 @@ public final class MazeSolver {
         // processing order: iterate the neighbors backwards if you want
         // RIGHT to be explored before DOWN. <- why would i want that lol
 
+        frontier.add(start);
+        discovered.add(start);
+        while(!frontier.isEmpty())
+        {
+            Position current = frontier.pop();
+            explored++;
+            if(current.equals(exit))
+            {
+                found = true;
+                break;
+            }
+            //the thing
+            List<Position> unmodifiable = graph.neighbors(current);
+            ArrayList<Position> neighbors = new ArrayList<>();
+            for(Position i: unmodifiable)
+            {
+                neighbors.add(i);
+            }
+            Collections.reverse(neighbors);
+            for(Position pos: neighbors)
+            {
+                if(!discovered.contains(pos)){
+                    discovered.add(pos);
+                    parent.put(pos, current);
+                    frontier.add(pos);
+                }
+            }
+        }
+        if(found == false)
+        {
+            return new SearchResult(Collections.emptyList(), explored);
+        }
         return new SearchResult(reconstructPath(parent, start, exit), explored);
     }
 
@@ -92,7 +124,7 @@ public final class MazeSolver {
             curNode=parent.get(curNode);
             if(curNode==null)
             {
-                return path;
+                return Collections.emptyList();
             }
         }
         path.add(curNode);

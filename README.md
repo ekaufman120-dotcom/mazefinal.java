@@ -1,6 +1,6 @@
 # Maze Runner — Semester 1 Project
 
-**Name(s):**
+**Name(s): Ethan Kaufman**
 
 ## Overview
 Describe what your program does and why it uses a graph, stack, and queue.
@@ -40,6 +40,7 @@ Describe the extension you chose, how it works, and how you tested it. Include e
 
 ## Contributions (if working with a partner)
 Explain each partner's specific contributions. Both partners should understand the complete application.
+Did not work with a partner
 
 ## Sources / citations
 List all permitted outside resources used. Do not use AI-generated code or previously completed projects.
