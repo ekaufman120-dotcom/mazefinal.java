@@ -1,7 +1,7 @@
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Deque;
+//import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -15,13 +15,14 @@ public final class MazeSolver {
     private MazeSolver() { } // utility class
 
     /** Use a STACK. A DFS path is valid but need not be shortest. */
-    public static SearchResult dfs(MazeGraph graph, Position start, Position exit) {
+    public static SearchResult dfs(MazeGraph graph, Position start, ArrayList<Position> exit) {
         Stack<Position> frontier = new Stack<>();
         Set<Position> discovered = new HashSet<>();
         Map<Position, Position> parent = new HashMap<>();
         int explored = 0;
-        boolean found = false;
-        // TODO 2 (5 pts): Push the start; process one position at a time.
+        if(exit==null||graph==null)
+            return new SearchResult(Collections.emptyList(), explored);
+        // TOD 2 (5 pts): Push the start; process one position at a time.
         // Track discovered positions to avoid loops; store the parent
         // of each newly discovered neighbor so its path can be rebuilt.
         // Increment explored when you REMOVE a vertex from the stack.
@@ -38,12 +39,10 @@ public final class MazeSolver {
         {
             Position current = frontier.pop();
             explored++;
-            if(current.equals(exit))
+            if(exit.contains(current))
             {
-                found = true;
-                break;
+                return new SearchResult(reconstructPath(parent, start, current), explored);
             }
-            //the thing
             List<Position> unmodifiable = graph.neighbors(current);
             ArrayList<Position> neighbors = new ArrayList<>();
             for(Position i: unmodifiable)
@@ -60,36 +59,32 @@ public final class MazeSolver {
                 }
             }
         }
-        if(found == false)
-        {
-            return new SearchResult(Collections.emptyList(), explored);
-        }
-        return new SearchResult(reconstructPath(parent, start, exit), explored);
+        return new SearchResult(Collections.emptyList(), explored);
     }
 
     /** Use a QUEUE. BFS must find a SHORTEST path in this unweighted maze. */
-    public static SearchResult bfs(MazeGraph graph, Position start, Position exit) {
+    public static SearchResult bfs(MazeGraph graph, Position start, ArrayList<Position> exit) {
         Queue<Position> frontier = new ArrayDeque<>();
         Set<Position> discovered = new HashSet<>();
         Map<Position, Position> parent = new HashMap<>(); // <Child, Parent>
         int explored = 0;
-        boolean found = false;
         // TOD 3 (5 pts): Add the start to the queue and discovered set.
         // Repeatedly remove the next position; then visit its neighbors.
         // Mark neighbors as discovered WHEN ADDED TO THE QUEUE, not when
         // removed, so the first path to each vertex is shortest.
         // Record each new neighbor's parent and count removed vertices.
         // Stop at the exit. Return a SearchResult with the path and count.
+        if(exit==null||graph==null)
+            return new SearchResult(Collections.emptyList(), explored);
         frontier.add(start);
         discovered.add(start);
         while(!frontier.isEmpty())
         {
             Position current = frontier.remove();
             explored++;
-            if(current.equals(exit))
+            if(exit.contains(current))
             {
-                found = true;
-                break;
+                return new SearchResult(reconstructPath(parent, start, current), explored);
             }
             List<Position> neighbors = graph.neighbors(current);
             for(Position pos: neighbors)
@@ -101,11 +96,8 @@ public final class MazeSolver {
                 }
             }
         }
-        if(found == false)
-        {
-            return new SearchResult(Collections.emptyList(), explored);
-        }
-        return new SearchResult(reconstructPath(parent, start, exit), explored);
+        return new SearchResult(Collections.emptyList(), explored);
+        
     }
 
 

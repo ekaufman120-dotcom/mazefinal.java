@@ -2,15 +2,16 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 
 /** PROVIDED. Reads and validates a rectangular text maze. */
 public final class Maze {
     private final char[][] cells;
     private final Position start;
-    private final Position exit;
+    private final ArrayList<Position> exit;
 
-    private Maze(char[][] cells, Position start, Position exit) {
+    private Maze(char[][] cells, Position start, ArrayList<Position> exit) {
         this.cells = cells;
         this.start = start;
         this.exit = exit;
@@ -26,7 +27,7 @@ public final class Maze {
         int width = lines.get(0).length();
         char[][] cells = new char[lines.size()][width];
         Position start = null;
-        Position exit = null;
+        ArrayList<Position> exit = null;
 
         for (int row = 0; row < lines.size(); row++) {
             String line = lines.get(row);
@@ -43,15 +44,17 @@ public final class Maze {
                     start = new Position(row, col);
                 }
                 if (ch == 'E') {
-                    if (exit != null) throw new IOException("Maze has more than one E.");
-                    exit = new Position(row, col);
+                    //if (exit != null) throw new IOException("Maze has more than one E.");
+                    if(exit == null)
+                        exit = new ArrayList<>();
+                    exit.add(new Position(row, col));
                 }
                 cells[row][col] = ch;
             }
         }
 
         if (start == null || exit == null) {
-            throw new IOException("Maze must have exactly one S and one E.");
+            throw new IOException("Maze must have exactly one S and at least one E.");
         }
         return new Maze(cells, start, exit);
     }
@@ -59,7 +62,7 @@ public final class Maze {
     public int getRows() { return cells.length; }
     public int getCols() { return cells[0].length; }
     public Position getStart() { return start; }
-    public Position getExit() { return exit; }
+    public ArrayList<Position> getExit() { return exit; }
 
     public boolean isOpen(int row, int col) {
         return row >= 0 && row < getRows() && col >= 0 && col < getCols()
