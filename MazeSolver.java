@@ -20,7 +20,7 @@ public final class MazeSolver {
         Set<Position> discovered = new HashSet<>();
         Map<Position, Position> parent = new HashMap<>();
         int explored = 0;
-        if(exit==null||graph==null)
+        if(exit==null||graph==null||start==null)
             return new SearchResult(Collections.emptyList(), explored);
         // TOD 2 (5 pts): Push the start; process one position at a time.
         // Track discovered positions to avoid loops; store the parent
@@ -74,7 +74,7 @@ public final class MazeSolver {
         // removed, so the first path to each vertex is shortest.
         // Record each new neighbor's parent and count removed vertices.
         // Stop at the exit. Return a SearchResult with the path and count.
-        if(exit==null||graph==null)
+        if(exit==null||graph==null||start==null)
             return new SearchResult(Collections.emptyList(), explored);
         frontier.add(start);
         discovered.add(start);
